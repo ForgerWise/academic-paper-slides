@@ -45,7 +45,7 @@ The examples come from one talk (`examples/attention/` in the repository), so th
 ```
 
 - `.sec` is the section label: the name of the part of the method the slide belongs to, written as the overview names it, with no letter or number in front ("Attention", not "B | Attention"). Use it only on the method slides, with the same text on every slide of one part. Leave the line out everywhere else.
-- The title is at most five words in title case, on one line. A listener from outside the project can tell from it what the slide is about.
+- The title is a role word or an owner, then the topic ("Problem: Downwash Moves the Plants", "Our Simulator: Three Components"), two to seven words in title case, on one line. A listener from outside the project can tell from it what the slide is, whose the thing on it is and what it is about.
 - A topic that continues on a second slide keeps its title and adds a circled number. The number is a block beside the title, not a character in it:
 
 ```html

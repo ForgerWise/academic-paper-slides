@@ -16,7 +16,7 @@ The same paper, *Attention Is All You Need*, turned into slides by Claude twice.
 
 **Every slide shows something.** A short text at the top and, under or beside it, a visual that explains it: the paper's figure with the part under discussion ringed, a table with the key row marked, a formula with its terms boxed and named, or a small diagram drawn from boxes, arrows and line icons that carries one worked example. The skill counts text-only slides and fails a deck that is mostly bullets.
 
-**It reads like a deck a careful person would make.** The slides follow one line of reasoning, from the background and the problem through the method to the results, and each slide picks up where the last one stopped. One message per slide. Titles name the topic in a few words ("Problem", "Positional Encoding", "Training Cost"), and the slides of each part of the method carry that part's name above the title. Bullets have two levels that mean something: the point, then its detail; steps in order are numbered. Text sits beside or above the figure it explains, and every slide names its source.
+**It reads like a deck a careful person would make.** The slides follow one line of reasoning, from the background and the problem through the method to the results, and each slide picks up where the last one stopped. One message per slide. Titles put a role word or an owner in front of the topic ("Problem: Downwash Moves the Plants", "Our Simulator: Three Components"), so that a listener from outside the project can tell what the slide is and whose work is on it, and the slides of each part of the method carry that part's name above the title. Bullets have two levels that mean something: the point, then its detail; steps in order are numbered. Text sits beside or above the figure it explains, and every slide names its source.
 
 **It is easy to read from the back of the room.** Text is set as large as the slide allows, 36 to 60px, and figures as large as they stay sharp. A script measures every slide and tells Claude the exact size that fits, so a short text block never floats in an empty column and nothing overflows.
 
@@ -29,7 +29,7 @@ The same paper, *Attention Is All You Need*, turned into slides by Claude twice.
 ## What you get
 
 - **Your choice of output**: a Claude Slides deck, an editable PowerPoint (.pptx) file, or Google Slides. The PowerPoint file is real slides, not pictures: bullets are text boxes, tables are tables, and the script is in the speaker notes.
-- Default structure: cover, background, problem, preliminaries, related work, method overview, method details, experiment setup, results, conclusion. About one slide per minute of talk.
+- Default structure: cover, background, problem, preliminaries, related work, contributions, method overview, method details, experiment setup, results, conclusion. About one slide per minute of talk.
 - Diagrams drawn on the slide from boxes, arrows and 22 bundled line icons; the paper's figures explained part by part with the part ringed; formulas with named terms; tables with grid lines and one highlighted row; red emphasis kept to the key terms and numbers.
 - Your template if you have one: set the accent color, font and logo. Without one, a neutral black-and-white theme.
 - Any deck language. The notes can be in a different language from the slides.

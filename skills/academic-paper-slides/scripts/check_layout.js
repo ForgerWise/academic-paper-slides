@@ -268,9 +268,9 @@ function measure(cfg) {
       const name = /[:：]/.test(t) ? t.split(/[:：]/).slice(1).join(' ').trim() : t;
       const cjk = (name.match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/g) || []).length;
       const words = name.replace(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/g, ' ').split(/\s+/).filter(Boolean).length;
-      if (words > 6 || cjk > 14) out.flags.push('TITLE is too long: a topic name of at most five words');
+      if (words > 6 || cjk > 14) out.flags.push('TITLE is too long: after its role word or owner ("Problem:", "Our Simulator:"), a topic name of at most six words');
       const HOW = 'write <div class="tbar"><h2 class="ttl">Name</h2><p class="circ">1</p></div>';
-      if (/\s\d{1,2}$/.test(t)) out.flags.push('TITLE number: put it in a circle; ' + HOW);
+      if (/\s\d{1,2}$/.test(t) && !/[:：]/.test(t)) out.flags.push('TITLE number: put it in a circle; ' + HOW);
       if (/[\u2460-\u2473]/.test(t)) out.flags.push('TITLE number: do not type the character ①, fonts draw it at very different sizes; ' + HOW);
     }
     // Slides keeps only colour, bold, italic and underline on words inside a line
