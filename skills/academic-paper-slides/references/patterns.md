@@ -2,7 +2,7 @@
 
 Each slide is one file, `project/slides/<id>.html`, holding exactly one `<section id="<id>">`. The speaker notes are the `<aside>`, always the last child. Classes come from `assets/deck.css`. `/_blob/…` stands for the URL the Slides type returns when you upload an image; use that URL verbatim. For PowerPoint output the same files are local and pictures are `src="/project/img/<name>.png"`.
 
-The examples come from one talk (`examples/attention/` in the repository), so they show how the pieces of a real deck fit together.
+Most examples follow one talk (`examples/attention/` in the repository), so they show how the pieces of a real deck fit together.
 
 ## Contents
 
@@ -44,15 +44,15 @@ The examples come from one talk (`examples/attention/` in the repository), so th
 </section>
 ```
 
-- `.sec` is the section label: the name of the part of the method the slide belongs to, written as the overview names it, with no letter or number in front ("Attention", not "B | Attention"). Use it only on the method slides, with the same text on every slide of one part. Leave the line out everywhere else.
-- The title is a role word or an owner, then the topic ("Problem: Downwash Moves the Plants", "Our Simulator: Three Components"), two to seven words in title case, on one line. A listener from outside the project can tell from it what the slide is, whose the thing on it is and what it is about.
+- `.sec` is the section label: the name of the part of the method the slide belongs to, written as the overview names it, with no letter or number in front ("Attention", not "B | Attention"). Use it only on the method slides, with the same text on every slide of one part. When the part has a map slide (SKILL.md, section 3), the label repeats that slide's title. Leave the line out everywhere else.
+- The title is a role word or an owner, then the topic ("Problem: Plants Moved by Downwash", "Our Simulator: Three Components"), the topic in at most six words, in title case, on one line. A listener from outside the project can tell from it what the slide is, whose the thing on it is and what it is about.
 - A topic that continues on a second slide keeps its title and adds a circled number. The number is a block beside the title, not a character in it:
 
 ```html
 <div class="tbar"><h2 class="ttl">Transformer: Architecture</h2><p class="circ">2</p></div>
 ```
 
-- Every visual has one or two lines of text above it (a `.txt` block) that say what it shows. A slide is never a title and a flow, or a title and a diagram, alone.
+- Every visual has text above it (a `.txt` block): one sentence, or two to four short lines that say what it shows. A slide is never a title and a flow, or a title and a diagram, alone.
 - The source line is there on every content slide when the paper is someone else's, and only where something comes from elsewhere when the paper is the presenter's own (see "Sources").
 
 ## Cover
@@ -205,11 +205,11 @@ Explain the mechanism the result depends on first ("a point found in two photos 
 
 ```html
 <div class="txt" style="font-size:46px">
-  <div class="grp"><ul class="bl"><li>Green: rebuilt within 2 cm. Red: rebuilt in the wrong place. Grey: missed</li><li>Of the whole true plant surface, <span class="em">36%</span> is rebuilt within 2 cm with the downwash off, <span class="em">14%</span> with it on</li></ul></div>
+  <div class="grp"><ul class="bl"><li>Green: rebuilt within the tolerance. Red: rebuilt in the wrong place. Grey: missed</li><li>Of the whole true plant surface, <span class="em">X%</span> is rebuilt within the tolerance with the downwash off, <span class="em">Y%</span> with it on</li></ul></div>
 </div>
 <div class="row">
-  <div class="fig" style="width:820px"><img src="/_blob/OFF" alt="Reconstruction with the downwash off, coloured by error" style="width:820px;height:460px;object-fit:contain"><p class="figcap">Downwash off: 36% within 2 cm</p></div>
-  <div class="fig" style="width:820px"><img src="/_blob/ON" alt="Reconstruction with the downwash on, coloured by error" style="width:820px;height:460px;object-fit:contain"><p class="figcap">Downwash on: 14% within 2 cm</p></div>
+  <div class="fig" style="width:820px"><img src="/_blob/OFF" alt="Reconstruction with the downwash off, coloured by error" style="width:820px;height:460px;object-fit:contain"><p class="figcap">Downwash off: X% within the tolerance</p></div>
+  <div class="fig" style="width:820px"><img src="/_blob/ON" alt="Reconstruction with the downwash on, coloured by error" style="width:820px;height:460px;object-fit:contain"><p class="figcap">Downwash on: Y% within the tolerance</p></div>
 </div>
 ```
 
@@ -251,7 +251,7 @@ Rules that keep a diagram right:
 2. One host holds at most 24 pinned parts, connectors included.
 3. Carry one example through the diagram. Here the query “it” scores three words, the scores become weights, and the output is mostly “cat”.
 4. Make the boxes tall and their text large (44 to 52px), so that the diagram fills the space under the text. A row of low boxes in a strip, with thin arrows, reads as unfinished.
-4. Set the host's `font-size` inline (40 to 52px); labels and boxes inherit it. Make the host as tall as the space under the text allows and fill it.
+5. Set the host's `font-size` inline (40 to 52px); labels and boxes inherit it. Make the host as tall as the space under the text allows and fill it.
 
 ```html
 <div class="txt" style="font-size:48px">
@@ -431,7 +431,7 @@ Slide 9 "Simulator Demo" (required): video of the simulator running one flight. 
 Slide 12 "Field Test" (optional): photo of the drone over the field, taken from the ground, JPG or PNG, at least 1600 px wide.
 ```
 
-A demonstration shot under settings other than the paper's experiments says so in its caption on the slide: `<p class="figcap">0.5 m above the canopy (demonstration)</p>`.
+A demonstration shot under settings other than the paper's experiments says so in its caption on the slide: `<p class="figcap">Flown lower than in the experiments (demonstration)</p>`.
 
 ## Tables
 
@@ -493,7 +493,7 @@ The presenter's own paper needs no source line for its own content. For other pe
 
 ## Conclusion
 
-One line each for the background, the problem and the solution, then the results as findings, not values ("close to CFD", not "within 0.4–1.1 m/s"), with the key number in red. When the contribution is a system, the system comes first and the example use last.
+One line each for the background, the problem and the solution, then the results as findings, not values ("close to CFD", not the range of the error), with the key number in red. When the contribution is a system, the system comes first and the example use last.
 
 ```html
 <div class="txt" style="font-size:52px">
