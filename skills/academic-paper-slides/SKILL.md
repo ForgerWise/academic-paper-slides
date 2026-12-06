@@ -1,6 +1,6 @@
 ---
 name: academic-paper-slides
-description: Turn an academic paper into presentation slides, as a Claude Slides artifact, an editable PowerPoint (.pptx) file or Google Slides. Short text plus a visual on every slide (figures, tables, formulas with named terms, diagrams drawn from boxes, icons and arrows), topic titles, plain white pages, text sized by a script to fill the slide, and speaker notes written to be read aloud. Use whenever the user wants slides to present or explain a paper, their own or someone else's.
+description: Turn an academic paper into presentation slides, as a Claude Slides artifact, an editable PowerPoint (.pptx) file or Google Slides. Short text plus a visual on every slide (figures, tables, formulas with named terms, diagrams drawn from boxes, icons and arrows), titles that say what each slide is and whose, plain white pages, text sized by a script to fill the slide, and speaker notes written to be read aloud. Use whenever the user wants slides to present or explain a paper, their own or someone else's.
 ---
 
 # Academic paper slides
@@ -86,7 +86,7 @@ The deck tells one connected story. A 15-minute talk is 15 to 17 slides; scale a
 5. **Related work**: how others approached the problem, as one comparison table with the row for this paper highlighted.
    - **Contributions** come right after it, on a slide of their own ("Our Contributions" for the presenter's own work, "Contributions" for someone else's paper): one line that says what was built, then two or three numbered panels, each with a name, a small picture taken from the slide that will explain it and one short line, and under them what the work makes possible, as a "→" line. The audience must be able to say what is new before the first method slide. The panels, in this order, are the parts of the talk and the lines of the conclusion.
 6. **Method overview**: the approach on one slide, as a diagram of its parts and how they act on one another (UAV → airflow → plants).
-   - The title says what the parts are ("Simulator Components", "Transformer Components"), not "Method".
+   - The title says whose system it is and what the parts are ("Our Simulator: Three Components", "Transformer: Components"), not "Method".
    - Each part is named in plain words, with no letter or number in front ("A |" tells the audience nothing).
    - The list of parts is complete: every actor the audience expects is a part, even a simple one (a UAV simulator lists the UAV's flight model). Two things that work as one (a plant model and its response to the airflow) are one part.
    - The system's input is the first box of the diagram, with an arrow into the system ("Input: flight plan (height, speed, camera angle)"), not a separate line of text. No stray numbers or settings.
@@ -135,8 +135,8 @@ The kind of solution ("simulator") is not named on any slide before step 4. Thes
   - Owner: "Our …" for the presenter's own work, the system's or the authors' name for someone else's ("Raft: Leader Election", "Habitat-Sim: Rendering"). What is common to the whole field has no owner word ("UAV Simulators Today").
   - The topic stays a name: never a sentence with its numbers, a claim of being better, or a figure number. It fits on one line and stays clear of the page number.
   - Title test: read only the titles, in order. Each says what the slide is, whose it is and why it is here, and together they are the outline of the talk.
-- A listener from outside the project can tell from it what the slide is about: "Flight Plan Comparison", not the project's own label such as "Side Passes".
-- The only slide of its kind takes the kind as its title ("Related Work", "Conclusion"). Slides of one kind about different things are each named by their own topic, not "Method 1", "Result 2".
+- A listener from outside the project can tell from it what the slide is about: "Example Use: Comparing Flight Plans", not the project's own label such as "Side Passes".
+- The only slide of its kind takes the kind as its title ("Related Work", "Conclusion"). Slides of one kind about different things are each named by their own topic, not "Method 1", "Result 2". A map slide's "Component 2 of 3" is followed by the part's name.
 - A slide that belongs to a part of the method gets that part's name as a section label above the title, with no letter in front: `<p class="sec">Attention</p>`.
 - One topic that continues because it does not fit on one slide keeps its title and adds a circled number, written as a block beside the title (patterns, "Frame of a content slide"). Do not type the characters ① ②: fonts draw them at very different sizes.
 
@@ -239,7 +239,7 @@ The kind of solution ("simulator") is not named on any slide before step 4. Thes
 - A flow of steps: tall boxes that take the rest of the slide under their one or two lines of text, each step's name larger than its lines, short lines so that the text can grow, and a block arrow between two boxes, never a typed "→".
 - Diagrams fill the space under the text: icons 160 to 220px, tall boxes with text of 44 to 52px, the lowest element ending near y 960. A diagram squeezed into a strip reads as unfinished. Connectors are dark and 6px wide, never under 4px, and start and end on the boxes and icons they join.
 - Rows of pictures with arrows between them: spread the row to the slide edges (`.row.spread`) and leave clear space on both sides of each arrow, since text and shapes render wider on another machine. Every arrow, icon and box of the row sits on one centre line, the middle of the pictures.
-- A diagram that is explained in parts gets one slide per part: the same figure in the same place on every slide, with the part under discussion ringed. These slides share a title and a running number.
+- A diagram that is explained in parts gets one slide per part: the same figure in the same place on every slide, with the part under discussion ringed. These slides share a title and a running number. This is not the map slide before each part of the method (section 3), whose title names the part.
 - Marks on a figure: a ring (`.ring`, or `.ring.box` around a block) or a numbered badge (`.badge`), named in the source line when the slide has one.
   - A ring never crosses the figure's own text: panel titles, labels, legends, axis labels. Make it larger rather than tighter, and let it reach a little beyond the figure if it must. When the part to mark includes a panel's title, ring the whole panel with its title inside.
   - When the gaps between the items of a figure are too narrow for a ring, add white space between the items in a copy of the figure, then ring the part. Change the layout only, never the data, and say so in the source line ("spacing widened by presenter").
@@ -338,7 +338,7 @@ What the messages ask for:
 | `INLINE` | Something inside a line that Slides drops (`<sub>`, a circled number in a sentence). Make it a block as the message says. |
 | `TITLE`, `NESTED`, `LIST outside .txt`, `NUMBERED`, `EMPHASIS`, `BOLD`, `LOGO` | Fix the slide as the message says. |
 | `Note: first shown without an explanation` | Explain each abbreviation in a few words where it first appears, unless every listener knows it. |
-| `Note:` about titles that are a kind plus a number | Name each slide by its topic. |
+| `Note:` about titles that are a kind plus a number | Give each slide its own topic after its role word or owner. |
 | a line that starts with `~` | Not a fault: it says what stops a block from growing. Act on it when the slide still has empty space. |
 
 To place connectors and labels, ask the script where things are: `--where ".term, .panel"` prints the box of every match (left, top, width, height, and the middle of its top and bottom edge) in slide coordinates. Connectors that are direct children of the slide use these numbers as they are; inside a `.host`, subtract the host's left and top.

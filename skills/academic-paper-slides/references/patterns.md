@@ -35,7 +35,7 @@ The examples come from one talk (`examples/attention/` in the repository), so th
 ```html
 <section id="m2" class="c">
 <p class="sec">Attention</p>
-<h2 class="ttl">Scaled Dot-Product Attention</h2>
+<h2 class="ttl">Transformer: Scaled Dot-Product Attention</h2>
 <div class="rule"></div>
 <div class="pnum"></div>
 <!-- the body: a .txt, then a visual (.host | .fig | table | .flow | .eq …), or a .stack of the two: text above, visual below -->
@@ -49,7 +49,7 @@ The examples come from one talk (`examples/attention/` in the repository), so th
 - A topic that continues on a second slide keeps its title and adds a circled number. The number is a block beside the title, not a character in it:
 
 ```html
-<div class="tbar"><h2 class="ttl">Architecture</h2><p class="circ">2</p></div>
+<div class="tbar"><h2 class="ttl">Transformer: Architecture</h2><p class="circ">2</p></div>
 ```
 
 - Every visual has one or two lines of text above it (a `.txt` block) that say what it shows. A slide is never a title and a flow, or a title and a diagram, alone.
@@ -314,7 +314,7 @@ A picture can be the start of a diagram: make the photo an `.ico` with `object-f
 
 One slide, as a diagram of the parts of the method and how they act on one another, with one sentence above it.
 
-- The title says what the parts are ("Transformer Components", "Simulator Components"), not "Method".
+- The title says whose system it is and what the parts are ("Transformer: Components", "Our Simulator: Three Components"), not "Method".
 - Each part is a panel named in plain words the audience knows, with no letter or number in front. The same names return as the section labels of the method slides, in the same order.
 - The list of parts is complete: every actor the audience expects is a part, even a simple one (a UAV simulator lists the UAV's flight model). Two things that work as one (a plant model and its response to the airflow) are one part.
 - The system's input is the first box of the diagram, with an arrow into the system ("Input: flight plan (height, speed, camera angle)"), not a separate line of text. The output is the last box.

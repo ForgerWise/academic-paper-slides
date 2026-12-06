@@ -704,7 +704,7 @@ function measure(cfg) {
     if (m && KINDS.test(m[1].trim())) (bare[m[1]] = bare[m[1]] || []).push(r.title);
   }
   for (const [label, list] of Object.entries(bare)) {
-    if (list.length > 1) console.log(`Note: ${list.length} titles are "${label}" plus a number (${list.join(', ')}). Name each slide by its topic instead, for example "Training cost".`);
+    if (list.length > 1) console.log(`Note: ${list.length} titles are "${label}" plus a number (${list.join(', ')}). Give each slide a role word or an owner and its own topic instead, for example "Transformer: Training Cost".`);
   }
 
   if (shots) {
