@@ -382,6 +382,33 @@ function extract() {
   });
 }
 
+// Runs inside the page. Some installs carry a font's bold face without tying it to the family (a static file cut
+// from a variable font, for one). The browser then fakes bold from the regular face, and faked bold is as narrow
+// as regular text: a bold title that fits here is wider in the real deck. Tie the two faces to the family by name.
+// Returns null when nothing had to be done, else { fam, fixed }.
+async function realBold() {
+  const sec = document.querySelector('body > section');
+  if (!sec) return null;
+  const fam = getComputedStyle(sec).fontFamily.split(',')[0].trim().replace(/^['"]|['"]$/g, '');
+  if (!fam || /^(serif|sans-serif|monospace|system-ui)$/.test(fam)) return null;
+  const q = '"' + fam + '"';
+  const ctx = document.createElement('canvas').getContext('2d');
+  const w = (weight, f, text) => { ctx.font = weight + ' 72px ' + f; return ctx.measureText(text || 'Hamburgefonstiv 0123456789').width; };
+  if (['serif', 'sans-serif', 'monospace'].every((g) => w(400, q + ', ' + g) === w(400, g))) return null;   // not installed: the fallback font is measured
+  if (w(400, q, 'iiiiii') === w(400, q, 'MMMMMM')) return null;   // fixed-width font: bold is no wider by design
+  const regular = w(400, q);
+  if (w(700, q) !== regular) return null;                          // a real bold face
+  const ps = fam.replace(/\s+/g, '');
+  const st = document.createElement('style');
+  st.textContent = '@font-face { font-family: ' + q + '; font-weight: 400; src: local("' + fam + ' Regular"), local("' + ps + '-Regular"), local("' + fam + '"); }\n'
+    + '@font-face { font-family: ' + q + '; font-weight: 700; src: local("' + fam + ' Bold"), local("' + ps + '-Bold"); }';
+  document.head.appendChild(st);
+  try { await document.fonts.load('400 72px ' + q); await document.fonts.load('700 72px ' + q); } catch (e) { /* measured below */ }
+  if (w(400, q) === regular && w(700, q) !== regular) return { fam, fixed: true };
+  st.remove();
+  return { fam, fixed: false };
+}
+
 (async () => {
   const html = buildPage();
   const browser = await chromium.launch({ args: ['--host-resolver-rules=MAP * ^NOTFOUND'] });
@@ -405,6 +432,8 @@ function extract() {
   await page.goto('http://deck.local/', { waitUntil: 'load' });
   await page.waitForTimeout(300);
   const info = await page.evaluate(probe, fontSafe);
+  const bold = await page.evaluate(realBold);
+  if (bold && !bold.fixed) console.error(`Note: this machine has no real bold face of ${bold.fam}: bold text is measured in a faked bold, which is as narrow as regular text. A title or bold line that just fits here can break in the real deck: install the bold face of the font, or leave such lines some room.`);
   const margin = marginArg !== null ? marginArg : (fontSafe && info.share > 0.3 ? 0.08 : 0);
   if (margin) {
     // Wider characters while measuring only: PowerPoint needs a little more width for the same text
