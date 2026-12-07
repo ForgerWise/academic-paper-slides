@@ -1,10 +1,10 @@
 <section id="m3" class="c">
-<p class="sec">Attention</p>
-<h2 class="ttl">Multi-Head Attention</h2>
+<p class="sec">Component 2 of 3: Attention</p>
+<h2 class="ttl">Transformer: Multi-Head Attention</h2>
 <div class="rule"></div>
 <div class="pnum"></div>
-<div class="txt" style="font-size:52px">
-  <div class="grp"><ul class="bl"><li>Multi-head attention: 8 attention layers (heads) run in parallel</li></ul></div>
+<div class="txt" style="font-size:50px">
+  <div class="grp"><ul class="bl"><li><span class="k">Multi-head attention</span>: 8 attention layers (heads) in parallel</li></ul></div>
   <div class="grp"><ul class="bl"><li>Each head projects Q, K, V to 64 dimensions with its own weights</li></ul><p class="ex">→ heads attend to different positions; a single head averages them</p></div>
   <div class="grp"><ul class="bl"><li>Total cost is close to one full-size head</li></ul></div>
 </div>
@@ -24,5 +24,5 @@
   <p class="lbl bd ctr" style="left:252px;top:333px;width:802px">×&nbsp;8 heads in parallel</p>
 </div>
 <p class="cite">Source: Vaswani et al., NIPS 2017, Sec. 3.2.2; diagram redrawn by presenter from Fig. 2 (right)</p>
-<aside>[≤ 7:33] We are still on attention. One attention function gives one set of weights for each word. The authors found that this is not enough, so they run eight attention layers side by side. Each one is called a head. Every head first projects the queries, keys and values into a smaller space of sixty-four dimensions, with its own learned weights. Then it runs the attention you just saw. At the end the outputs of all heads are joined and projected once more. Why does this help? Different heads can look at different things. A single head has to average everything into one set of weights. And because each head is small, the total cost is about the same as one large head.</aside>
+<aside>[≤ 7:30] One attention function gives one set of weights for each word. The authors found that this is not enough, so they run eight attention layers side by side. Each one is called a head. Every head first projects the queries, keys and values into a smaller space of sixty-four dimensions, with its own learned weights. Then it runs the attention you just saw. At the end the outputs of all heads are joined and projected once more. Why does this help? Different heads can look at different things. A single head has to average everything into one set of weights. And because each head is small, the total cost is about the same as one large head.</aside>
 </section>

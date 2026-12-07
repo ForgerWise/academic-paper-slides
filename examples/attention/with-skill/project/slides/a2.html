@@ -1,30 +1,29 @@
 <section id="a2" class="c">
-<p class="sec">Encoder and Decoder Stacks</p>
-<h2 class="ttl">Decoder Layer</h2>
+<p class="sec">Component 1 of 3: Encoder and Decoder</p>
+<h2 class="ttl">Transformer: Decoder Layer</h2>
 <div class="rule"></div>
 <div class="pnum"></div>
-<div class="txt num" style="font-size:52px">
+<div class="txt num" style="font-size:58px">
   <div class="grp"><ul class="bl"><li>Decoder: 6 layers, 3 sub-layers each</li></ul></div>
   <div class="grp"><ol class="bl"><li>Masked self-attention: a position sees only earlier outputs</li></ol></div>
   <div class="grp"><ol class="bl" start="2"><li>Attention over the encoder output</li></ol></div>
   <div class="grp"><ol class="bl" start="3"><li>Feed-forward network</li></ol></div>
-  <div class="grp"><ul class="bl"><li>On top, a linear layer and softmax give the next-word probabilities</li></ul></div>
 </div>
-<div class="host" style="width:1738px;height:280px;font-size:40px">
-  <div class="node" style="left:0px;top:20px;width:260px;height:160px"><p>Words<br>so far</p></div>
-  <div class="node" style="left:330px;top:20px;width:300px;height:160px"><p class="bd">Masked<br>self-attention</p></div>
-  <div class="node" style="left:700px;top:20px;width:340px;height:160px"><p class="bd">Attention over<br>encoder output</p></div>
-  <div class="node" style="left:1110px;top:20px;width:280px;height:160px"><p class="bd">Feed-forward</p></div>
-  <div class="node" style="left:1460px;top:20px;width:278px;height:160px"><p>Next-word<br>probabilities</p></div>
-  <x-connector x1="260" y1="100" x2="330" y2="100" style="color:#404040;border-width:6px"></x-connector>
-  <x-connector x1="630" y1="100" x2="700" y2="100" style="color:#404040;border-width:6px"></x-connector>
-  <x-connector x1="1040" y1="100" x2="1110" y2="100" style="color:#404040;border-width:6px"></x-connector>
-  <x-connector x1="1390" y1="100" x2="1460" y2="100" style="color:#404040;border-width:6px"></x-connector>
-  <x-connector x1="480" y1="180" x2="480" y2="212" head="none" style="color:#404040;border-width:4px"></x-connector>
-  <x-connector x1="480" y1="212" x2="1250" y2="212" head="none" style="color:#404040;border-width:4px"></x-connector>
-  <x-connector x1="1250" y1="212" x2="1250" y2="180" head="none" style="color:#404040;border-width:4px"></x-connector>
-  <p class="lbl bd ctr" style="left:715px;top:220px;width:300px">×&nbsp;6 layers</p>
+<div class="host" style="width:1738px;height:280px;font-size:38px">
+  <div class="node" style="left:0px;top:20px;width:230px;height:160px"><p>Words<br>so far</p></div>
+  <div class="node" style="left:280px;top:20px;width:310px;height:160px"><p>Masked<br>self-attention</p></div>
+  <div class="node" style="left:640px;top:20px;width:340px;height:160px"><p>Attention over<br>encoder output</p></div>
+  <div class="node" style="left:1030px;top:20px;width:290px;height:160px"><p>Feed-forward</p></div>
+  <div class="node" style="left:1370px;top:20px;width:368px;height:160px"><p>Next-word<br>probabilities</p></div>
+  <x-connector x1="230" y1="100" x2="280" y2="100" style="color:#404040;border-width:6px"></x-connector>
+  <x-connector x1="590" y1="100" x2="640" y2="100" style="color:#404040;border-width:6px"></x-connector>
+  <x-connector x1="980" y1="100" x2="1030" y2="100" style="color:#404040;border-width:6px"></x-connector>
+  <x-connector x1="1320" y1="100" x2="1370" y2="100" style="color:#404040;border-width:6px"></x-connector>
+  <x-connector x1="435" y1="180" x2="435" y2="212" head="none" style="color:#404040;border-width:4px"></x-connector>
+  <x-connector x1="435" y1="212" x2="1175" y2="212" head="none" style="color:#404040;border-width:4px"></x-connector>
+  <x-connector x1="1175" y1="212" x2="1175" y2="180" head="none" style="color:#404040;border-width:4px"></x-connector>
+  <p class="lbl bd ctr" style="left:655px;top:220px;width:300px">×&nbsp;6 layers</p>
 </div>
 <p class="cite">Source: Vaswani et al., NIPS 2017, Sec. 3.1 and 3.4; diagram redrawn by presenter from Fig. 1</p>
-<aside>[≤ 5:38] The other stack is the decoder, and the diagram shows one of its layers. It also has six identical layers, but each layer has three parts. The first part is self-attention over the words written so far. It is masked, so a word can only look at the words before it. The second part attends over the output of the encoder. This is how the decoder reads the input sentence. The third part is the same feed-forward network as in the encoder. At the top, a linear layer and a softmax turn the result into a probability for every possible next word.</aside>
+<aside>[≤ 5:26] The other stack is the decoder, and the diagram shows one of its layers. It also has six identical layers, but each layer has three parts. The first part is self-attention over the words written so far. It is masked, so a word can only look at the words before it. The second part attends over the output of the encoder. This is how the decoder reads the input sentence. The third part is the same feed-forward network as in the encoder. At the top, a linear layer and a softmax turn the result into a probability for every possible next word.</aside>
 </section>

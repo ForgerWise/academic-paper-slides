@@ -1,9 +1,9 @@
 <section id="a1" class="c">
-<p class="sec">Encoder and Decoder Stacks</p>
-<h2 class="ttl">Encoder Layer</h2>
+<p class="sec">Component 1 of 3: Encoder and Decoder</p>
+<h2 class="ttl">Transformer: Encoder Layer</h2>
 <div class="rule"></div>
 <div class="pnum"></div>
-<div class="txt num" style="font-size:60px">
+<div class="txt num" style="font-size:58px">
   <div class="grp"><ul class="bl"><li>Encoder: 6 layers, 2 sub-layers each</li></ul></div>
   <div class="grp"><ol class="bl"><li>Self-attention: every input word looks at all others</li></ol></div>
   <div class="grp"><ol class="bl" start="2"><li>Feed-forward network, applied to each position separately</li></ol></div>
@@ -11,8 +11,8 @@
 </div>
 <div class="host" style="width:1738px;height:330px;font-size:50px">
   <div class="node" style="left:0px;top:20px;width:340px;height:200px"><p>Input words</p></div>
-  <div class="node" style="left:440px;top:20px;width:380px;height:200px"><p class="bd">Self-attention</p></div>
-  <div class="node" style="left:920px;top:20px;width:380px;height:200px"><p class="bd">Feed-forward</p></div>
+  <div class="node" style="left:440px;top:20px;width:380px;height:200px"><p>Self-attention</p></div>
+  <div class="node" style="left:920px;top:20px;width:380px;height:200px"><p>Feed-forward</p></div>
   <div class="node" style="left:1400px;top:20px;width:338px;height:200px"><p>One vector<br>per word</p></div>
   <x-connector x1="340" y1="120" x2="440" y2="120" style="color:#404040;border-width:6px"></x-connector>
   <x-connector x1="820" y1="120" x2="920" y2="120" style="color:#404040;border-width:6px"></x-connector>
@@ -23,5 +23,5 @@
   <p class="lbl bd ctr" style="left:720px;top:263px;width:300px">×&nbsp;6 layers</p>
 </div>
 <p class="cite">Source: Vaswani et al., NIPS 2017, Sec. 3.1; diagram redrawn by presenter from Fig. 1</p>
-<aside>[≤ 4:48] We start with the two stacks. The encoder reads the input sentence, and the diagram shows one of its layers from left to right. The encoder is a stack of six identical layers. Each layer has two parts. The first part is self-attention, where every input word looks at every other input word. The second part is a small feed-forward network, which is applied to each word position separately. Around each part there is a residual connection, followed by layer normalization. The last layer gives one vector per input word, and the decoder will read these vectors.</aside>
+<aside>[≤ 4:43] The encoder reads the input sentence, and the diagram shows one of its layers from left to right. The encoder is a stack of six identical layers. Each layer has two parts. The first part is self-attention, where every input word looks at every other input word. The second part is a small feed-forward network, which is applied to each word position separately. Around each part there is a residual connection, followed by layer normalization. The last layer gives one vector per input word.</aside>
 </section>

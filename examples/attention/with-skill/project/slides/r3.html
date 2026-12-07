@@ -1,12 +1,12 @@
 <section id="r3" class="c">
-<h2 class="ttl">Model Variations</h2>
+<h2 class="ttl">Results: Model Variations</h2>
 <div class="rule"></div>
 <div class="pnum"></div>
 <div class="stack">
 <div class="txt" style="font-size:46px">
   <div class="grp">
     <ul class="bl"><li><span class="k">One setting of the base model changed at a time</span></li></ul>
-    <ul class="bl sub"><li>Too few or too many heads score lower; a bigger model scores higher</li><li><span class="em">Dropout</span> is very helpful: 1.2 BLEU lower without it</li></ul>
+    <ul class="bl sub"><li>Too few or too many heads score lower; a bigger model scores higher</li><li>Dropout is very helpful: 1.2 BLEU lower without it</li></ul>
   </div>
 </div>
 <table class="tb" style="font-size:40px">
@@ -19,5 +19,5 @@
 </table>
 </div>
 <p class="cite">Table: Vaswani et al., NIPS 2017, Table 3 (five of twenty rows: base, A, C, D), Sec. 6.2</p>
-<aside>[≤ 11:47] Which parts of the model matter? The authors changed one setting at a time and measured BLEU on the development set. The first row is the base model, with 25.8. Look at the heads first. One head is clearly worse than eight, and thirty-two heads is also worse. A larger feed-forward layer scores higher, so a bigger model helps. Next, dropout. Without dropout the score falls by more than one point.</aside>
+<aside>[≤ 11:51] Which parts of the model matter? The authors changed one setting at a time and measured BLEU on the development set. The first row is the base model, with 25.8. Look at the heads first. One head is clearly worse than eight, and thirty-two heads is also worse. A larger feed-forward layer scores higher, so a bigger model helps. Next, dropout. Without dropout the score falls by more than one point.</aside>
 </section>

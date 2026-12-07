@@ -59,7 +59,7 @@ section.lg .tbar { left: 190px; width: 1536px; }
 .txt.num .ex { padding-left: 64px; }
 .k { font-weight: 700; }                 /* bold lead-in; the explanation follows after a <br> or on level two */
 .goal { font-size: 64px; font-weight: 700; color: var(--accent); line-height: 1.25; padding-top: 36px; }
-.em { color: var(--em); }                /* key terms and key numbers: at most three on a slide */
+.em { color: var(--em); }                /* marks only (a cross, a value on a diagram): no red words */
 
 /* Formula: a centered row of pieces with clear gaps between them. Each piece is a <p>.
    A symbol with a subscript or superscript is a group: <div class="pc"><p>d</p><p class="sb">k</p></div>
