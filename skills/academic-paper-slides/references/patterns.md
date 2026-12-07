@@ -132,7 +132,7 @@ Level one is an `<ol class="bl">` when the lines are steps in order, parts of a 
 
 ## Emphasis
 
-No red words for emphasis. Emphasis in text is bold, `<span class="k">`, on the term a slide defines or on the key that opens a line: `<li>Rotors push a strong airflow down (<span class="k">downwash</span>)</li>`. Red, `<span class="em">`, is kept for marks: a cross or a check in front of a line (`<span class="em">✘</span> Changes in spray deposition`), a value written on a diagram, the outline on a map slide. A table row is stressed with the highlight fill.
+No red words for emphasis. Emphasis in text is bold, `<span class="k">`, on the term a slide defines or on the key that opens a line: `<li><span class="k">Downwash</span>: the strong airflow the rotors push down</li>`. Red, `<span class="em">`, is kept for marks: a cross or a check in front of a line (`<span class="em">✘</span> Changes in spray deposition`), a value written on a diagram, the outline on a map slide. A table row is stressed with the highlight fill.
 
 ## Marking a figure (rings and badges)
 
