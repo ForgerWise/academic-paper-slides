@@ -29,8 +29,8 @@ The same paper, *Attention Is All You Need*, turned into slides by Claude twice.
 ## What you get
 
 - **Your choice of output**: a Claude Slides deck, an editable PowerPoint (.pptx) file, or Google Slides. The PowerPoint file is real slides, not pictures: bullets are text boxes, tables are tables, and the script is in the speaker notes.
-- Default structure: cover, background, problem, preliminaries, related work, contributions, method overview, method details, experiment setup, results, conclusion. About one slide per minute of talk.
-- Diagrams drawn on the slide from boxes, arrows and 22 bundled line icons; the paper's figures explained part by part with the part ringed; formulas with named terms; tables with grid lines and one highlighted row; red emphasis kept to the key terms and numbers.
+- Default structure: cover, background, problem, preliminaries, related work, overview, method overview, method details, experiment setup, results, conclusion. About one slide per minute of talk.
+- Diagrams drawn on the slide from boxes, arrows and 22 bundled line icons; the paper's figures explained part by part with the part ringed; formulas with named terms; tables with grid lines and one highlighted row; emphasis in bold, red kept for marks on figures.
 - Your template if you have one: set the accent color, font and logo. Without one, a neutral black-and-white theme.
 - Any deck language. The notes can be in a different language from the slides.
 

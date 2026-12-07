@@ -76,7 +76,7 @@ Unknown date, presenter or affiliation: keep a bracketed placeholder such as `[d
 A text block that says one thing is one sentence or one short paragraph: a `<p>` in the `.txt`, with no bullet and no dash. Before you write bullets, try to merge the short lines into one sentence. Bullets are for two or more separate points; `check_layout.js` reports a list of one bullet (`BULLET`).
 
 ```html
-<div class="txt" style="font-size:60px"><p>The Transformer is an encoder and a decoder built from <span class="em">attention and feed-forward layers only</span>.</p></div>
+<div class="txt" style="font-size:60px"><p>The Transformer is an encoder and a decoder built from <span class="k">attention and feed-forward layers only</span>.</p></div>
 ```
 
 With two or more points, the levels follow the logic. Parallel points are level one and equal. A line that follows from or answers its parent (cause → effect, gap → our fix) is a "→" line under it with no bullet: `<p class="ex">→ so the point must stay in place between the photos</p>`. A detail that says nothing by itself is merged with its parent into one sentence. Level two is for details and examples that stand as lines of their own. The Slides format turns a `<ul>` nested inside an `<li>` into hollow markers. So level two is a sibling list, `ul.bl.sub`, never a child of the `<li>`. One `.grp` holds a level-one line and its level-two lines. The font size is set once, on `.txt`; `check_layout.js` tells you the size that fits.
@@ -88,7 +88,7 @@ With two or more points, the levels follow the logic. Parallel points are level 
   </div>
   <div class="grp">
     <ul class="bl"><li><span class="k">Result</span></li></ul>
-    <ul class="bl sub"><li>English–German: big model is <span class="em">more than 2 BLEU</span> above the best ensemble</li><li>English–French: 41.8, a new best for a single model</li></ul>
+    <ul class="bl sub"><li>English–German: big model is <span class="k">more than 2 BLEU</span> above the best ensemble</li><li>English–French: 41.8, a new best for a single model</li></ul>
   </div>
 </div>
 ```
@@ -102,7 +102,7 @@ When each point is a name plus one sentence, make the name a bold item and put t
     <p class="ex">One reads the input sentence, the other writes the output word by word</p>
   </div>
   <div class="grp">
-    <ul class="bl"><li><span class="k">In 2017 both are <span class="em">recurrent networks</span></span></li></ul>
+    <ul class="bl"><li><span class="k">In 2017 both are <span class="k">recurrent networks</span></span></li></ul>
     <p class="ex">Attention only helps the decoder look back at the input</p>
   </div>
 </div>
@@ -132,7 +132,7 @@ Level one is an `<ol class="bl">` when the lines are steps in order, parts of a 
 
 ## Emphasis
 
-Red is a `<span class="em">` around a key term or a key number, at most three on a slide: `<li>The big model costs <span class="em">less than 1/4</span> of the previous best</li>`. In a table cell or a box the class goes on the cell or the paragraph. Bold is only for sub-headings such as `<span class="k">Result</span>`.
+No red words for emphasis. Emphasis in text is bold, `<span class="k">`, on the term a slide defines or on the key that opens a line: `<li>Rotors push a strong airflow down (<span class="k">downwash</span>)</li>`. Red, `<span class="em">`, is kept for marks: a cross or a check in front of a line (`<span class="em">✘</span> Changes in spray deposition`), a value written on a diagram, the outline on a map slide. A table row is stressed with the highlight fill.
 
 ## Marking a figure (rings and badges)
 
@@ -205,7 +205,7 @@ Explain the mechanism the result depends on first ("a point found in two photos 
 
 ```html
 <div class="txt" style="font-size:46px">
-  <div class="grp"><ul class="bl"><li>Green: rebuilt within the tolerance. Red: rebuilt in the wrong place. Grey: missed</li><li>Of the whole true plant surface, <span class="em">X%</span> is rebuilt within the tolerance with the downwash off, <span class="em">Y%</span> with it on</li></ul></div>
+  <div class="grp"><ul class="bl"><li>Green: rebuilt within the tolerance. Red: rebuilt in the wrong place. Grey: missed</li><li>Of the whole true plant surface, <span class="k">X%</span> is rebuilt within the tolerance with the downwash off, <span class="k">Y%</span> with it on</li></ul></div>
 </div>
 <div class="row">
   <div class="fig" style="width:820px"><img src="/_blob/OFF" alt="Reconstruction with the downwash off, coloured by error" style="width:820px;height:460px;object-fit:contain"><p class="figcap">Downwash off: X% within the tolerance</p></div>
@@ -223,13 +223,13 @@ The last line of the slide is the goal, after the text and any diagram. The goal
 
 ## Line of reasoning (bullets with "→" lines)
 
-An argument that is one line of reasoning, such as the opening of a talk, is written as bullets, not boxes: large type, generous paragraph spacing on an emptier slide, and each link that follows from the line above as a "→" line under it. The order for a system paper: what is wanted → why it is hard → testing for real is costly → a tool "is needed" → existing tools lack it → we built it. Never split the argument into two side-by-side panels (field test against simulation) with a conclusion under them: listeners read two panels as a comparison and lose the "therefore".
+An argument that is one line of reasoning is written as bullets, not boxes: large type, generous paragraph spacing, and each link that follows from the line above as a "→" line under it. The opening of a system paper is three such slides, each with its picture under the bullets: the field and its kinds of use, the effect and what it does to each use, this work and the goal it serves (SKILL.md, section 3, "Opening for a system paper"). Never split an argument into two side-by-side panels with a conclusion under them: listeners read two panels as a comparison and lose the "therefore".
 
 ```html
 <div class="txt" style="font-size:60px">
   <div class="grp"><ul class="bl"><li>Translation models should train on more data</li></ul><p class="ex">→ but a recurrent network reads one word after another</p></div>
   <div class="grp"><ul class="bl"><li>Nothing in it runs in parallel</li></ul><p class="ex">→ so training is slow</p></div>
-  <div class="grp"><ul class="bl"><li><span class="em">A model with no recurrence is needed</span></li></ul></div>
+  <div class="grp"><ul class="bl"><li><span class="k">A model with no recurrence is needed</span></li></ul></div>
 </div>
 ```
 
@@ -321,7 +321,7 @@ One slide, as a diagram of the parts of the method and how they act on one anoth
 - Arrows show what acts on what. No stray numbers or settings.
 
 ```html
-<div class="txt" style="font-size:60px"><p>The Transformer is an encoder and a decoder built from <span class="em">attention and feed-forward layers only</span>.</p></div>
+<div class="txt" style="font-size:60px"><p>The Transformer is an encoder and a decoder built from <span class="k">attention and feed-forward layers only</span>.</p></div>
 <div class="host" style="width:1738px;height:560px;font-size:44px">
   <div class="node" style="left:0px;top:30px;width:330px;height:220px"><p class="bd">Input</p><p>source sentence</p></div>
   <div class="panel" style="left:430px;top:20px;width:878px;height:240px"><p class="pt">Encoder and Decoder Stacks</p><p>Six layers each, no recurrence</p></div>
@@ -353,7 +353,7 @@ Under the formula, one panel per boxed term, in the same left-to-right order. Ea
 <div class="eq" style="font-size:74px"><p>Attention(Q, K, V) = softmax(</p><div class="term"><div class="pc"><p>QK</p><p class="sp">T</p></div></div><p>/</p><div class="term"><div class="pc"><p>√d</p><p class="sb">k</p></div></div><p>) V</p></div>
 <div class="cols" style="font-size:56px;flex:none">
   <div class="panel" style="flex:1"><p class="pt">Scores</p><p>Each query times each key</p><p>One score per pair of words:<br>higher means a closer match</p></div>
-  <div class="panel" style="flex:1"><p class="pt">Scaling</p><p>Keeps the scores small</p><p>Large scores give softmax<br><span class="em">very small gradients</span></p></div>
+  <div class="panel" style="flex:1"><p class="pt">Scaling</p><p>Keeps the scores small</p><p>Large scores give softmax<br><span class="k">very small gradients</span></p></div>
 </div>
 <div class="txt" style="font-size:46px">
   <div class="grp"><ul class="bl"><li>softmax turns the scores into weights</li><li>Multiplying by V gives the weighted sum of the values</li></ul></div>
@@ -449,7 +449,7 @@ Why a platform, engine or tool was chosen: show what the tool is good at, with i
   </div>
   <div class="grp">
     <ul class="bl"><li><span class="k">Result</span></li></ul>
-    <ul class="bl sub"><li>English–German: big model is <span class="em">more than 2 BLEU</span> above the best ensemble</li><li>English–French: 41.8, a new best for a single model</li></ul>
+    <ul class="bl sub"><li>English–German: big model is <span class="k">more than 2 BLEU</span> above the best ensemble</li><li>English–French: 41.8, a new best for a single model</li></ul>
   </div>
 </div>
 <table class="tb" style="font-size:40px">
@@ -462,7 +462,7 @@ Why a platform, engine or tool was chosen: show what the tool is good at, with i
 </div>
 ```
 
-A `text-align` on one cell applies to its whole column. Only the header row is bold. To stress a value, colour the whole cell: `em` on the `<td>`. A phrase inside a cell (`<span class="em">`) is one colour with its cell in Claude Slides; the PowerPoint export keeps it red, but do not rely on it. In a cell with Chinese, Japanese or Korean text, do not leave the line break to the program: where a cell needs two lines, break it yourself with `<br>` at a sensible place, and keep the other cells to one line by giving their column enough width. The export also tells PowerPoint not to start a line with 、 or 。 in a cell. Grid lines are drawn by the Slides type itself and by the PowerPoint export, so add no border rules. `class="hl"` fills the one row to stress; `class="em"` on its cells makes them red. `class="tb roomy"` gives taller rows to a table of four rows or fewer. Set column widths with `style="width:46%"` on header cells so the key column does not wrap. Marks in a comparison table (✓ yes, △ under conditions, ✗ no) are explained in the source line.
+A `text-align` on one cell applies to its whole column. Only the header row is bold. Stress a row with `class="hl"`, not with red text. A red mark in a cell (a ✗) takes `em` on the `<td>`: a phrase inside a cell is one colour with its cell in Claude Slides. In a cell with Chinese, Japanese or Korean text, do not leave the line break to the program: where a cell needs two lines, break it yourself with `<br>` at a sensible place, and keep the other cells to one line by giving their column enough width. The export also tells PowerPoint not to start a line with 、 or 。 in a cell. Grid lines are drawn by the Slides type itself and by the PowerPoint export, so add no border rules. `class="hl"` fills the one row to stress. `class="tb roomy"` gives taller rows to a table of four rows or fewer. Set column widths with `style="width:46%"` on header cells so the key column does not wrap. Marks in a comparison table (✓ yes, △ under conditions, ✗ no) are explained in the source line.
 
 ## A value written on a chart
 
@@ -493,7 +493,7 @@ The presenter's own paper needs no source line for its own content. For other pe
 
 ## Conclusion
 
-One line each for the background, the problem and the solution, then the results as findings, not values ("close to CFD", not the range of the error), with the key number in red. When the contribution is a system, the system comes first and the example use last.
+One line each for the background, the problem and the solution, then the results as findings, not values ("close to CFD", not the range of the error), with a number only where it is the message. When the contribution is a system, the system comes first and the example use last.
 
 ```html
 <div class="txt" style="font-size:52px">
@@ -508,7 +508,7 @@ One line each for the background, the problem and the solution, then the results
   </div>
   <div class="grp">
     <ul class="bl"><li><span class="k">Results</span></li></ul>
-    <ul class="bl sub"><li><span class="em">28.4 BLEU</span> on English–German, 2 above the best ensemble</li><li>Training cost a fraction of earlier models</li><li>Also works for parsing</li></ul>
+    <ul class="bl sub"><li><span class="k">28.4 BLEU</span> on English–German, 2 above the best ensemble</li><li>Training cost a fraction of earlier models</li><li>Also works for parsing</li></ul>
   </div>
 </div>
 ```
