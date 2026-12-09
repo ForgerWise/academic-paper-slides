@@ -230,7 +230,7 @@ The kind of solution ("simulator") is not named before the "Our Research" slide.
 **Colour and emphasis**
 
 - White background, near-black text. The accent color for the title bar and the outlines of diagram boxes and panels, dark grey for arrows, red for marks on visuals. Nothing else.
-- Theme = the variables at the top of `deck.css`: `--ink`, `--accent`, `--line`, `--hl`, `--head`, `--mark`, `--em`. With a user template or brand, set `--accent` to its theme color, so the titles and boxes match the template, set the font, and add the logo (see patterns). Without one, keep the neutral defaults. Do not add colors.
+- Theme = the variables at the top of `deck.css`: `--ink`, `--accent`, `--line`, `--hl`, `--head`, `--mark`, `--em`. With a user template or brand, set `--accent` to its theme color, so the titles and boxes match the template, set the font, and add the logo (see patterns). Without one, keep the defaults: deep blue (`#1F3864`) for `--accent`, so titles, box titles and outlines stand out from the near-black text. Do not add colors.
 - Bold is for sub-headings inside the body: a level-one lead-in ("**Result**", "**Why waves**"), the goal line, table headers, the title of a box or panel. Inside a sentence, bold only the term the slide defines, which opens its line ("**Downwash**: the strong downward airflow from the rotors"), or the short key that opens the line ("**Ours**: …"): one or two on a slide.
 - No red words for emphasis: emphasis in text is bold, and the visual does the rest. Red (`<span class="em">`) is kept for marks: a cross or a check in front of a line, the outline on a map slide, the one value marked on a chart or a diagram. A slide whose text needs colour to be understood has too much text.
 

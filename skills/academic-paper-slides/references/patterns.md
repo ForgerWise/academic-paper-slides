@@ -358,9 +358,9 @@ Under the formula, one panel per boxed term, in the same left-to-right order. Ea
 <div class="txt" style="font-size:46px">
   <div class="grp"><ul class="bl"><li>softmax turns the scores into weights</li><li>Multiplying by V gives the weighted sum of the values</li></ul></div>
 </div>
-<x-connector x1="1303" y1="340" x2="511" y2="389" route="vh" head="none" style="color:#222222;border-width:4px"></x-connector>
-<x-connector x1="511" y1="389" x2="511" y2="438" head="none" style="color:#222222;border-width:4px"></x-connector>
-<x-connector x1="1565" y1="340" x2="1565" y2="438" head="none" style="color:#222222;border-width:4px"></x-connector>
+<x-connector x1="1303" y1="340" x2="511" y2="389" route="vh" head="none" style="color:#1F3864;border-width:4px"></x-connector>
+<x-connector x1="511" y1="389" x2="511" y2="438" head="none" style="color:#1F3864;border-width:4px"></x-connector>
+<x-connector x1="1565" y1="340" x2="1565" y2="438" head="none" style="color:#1F3864;border-width:4px"></x-connector>
 ```
 
 The connectors are children of the slide itself, so their coordinates are slide coordinates. Write the slide without them first, then get the numbers:

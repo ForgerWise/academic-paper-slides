@@ -11,9 +11,9 @@
 <div class="txt" style="font-size:58px">
   <div class="grp"><ul class="bl"><li>softmax turns the scores into weights</li><li>Output: the weighted sum of the values V</li></ul></div>
 </div>
-<x-connector x1="1303" y1="340" x2="511" y2="389" route="vh" head="none" style="color:#222222;border-width:4px"></x-connector>
-<x-connector x1="511" y1="389" x2="511" y2="438" head="none" style="color:#222222;border-width:4px"></x-connector>
-<x-connector x1="1565" y1="340" x2="1565" y2="438" head="none" style="color:#222222;border-width:4px"></x-connector>
+<x-connector x1="1303" y1="340" x2="511" y2="389" route="vh" head="none" style="color:#1F3864;border-width:4px"></x-connector>
+<x-connector x1="511" y1="389" x2="511" y2="438" head="none" style="color:#1F3864;border-width:4px"></x-connector>
+<x-connector x1="1565" y1="340" x2="1565" y2="438" head="none" style="color:#1F3864;border-width:4px"></x-connector>
 
 <p class="cite">Source: Vaswani et al., NIPS 2017, Eq. 1, Sec. 3.2.1. Q, K, V: matrices of queries, keys and values; dₖ: dimension of the keys</p>
 <aside>[≤ 6:30] We start with the attention function itself. The authors call it scaled dot-product attention, and the formula on the slide is all of it. Read it from the inside out. All queries are stacked into one matrix, and so are the keys and the values. The first boxed term multiplies the queries with the keys. That gives a score for each pair of words. The second boxed term divides every score by the square root of the key dimension. After that a softmax makes weights out of the scores, and the weights are multiplied with the values. Why the division? With large vectors the dot products become very large. The softmax then has very small gradients, and learning slows down.</aside>

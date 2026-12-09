@@ -5,7 +5,7 @@
 
 section {
   --ink: #222222;     /* body text */
-  --accent: #222222;  /* titles, rules, page number, box outlines (set to a brand color if the user has one) */
+  --accent: #1F3864;  /* deep blue: titles, rules, page number, box outlines and box titles (set to a brand color if the user has one) */
   --line: #404040;    /* arrows and connectors in diagrams: dark and at least 4px wide, so they are seen from the back row */
   --hl: #E2E2E2;      /* the one highlighted row of a table */
   --head: #D9D9D9;    /* table header fill */
