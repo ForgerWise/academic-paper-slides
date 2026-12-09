@@ -289,6 +289,7 @@ Also:
   - The presenter's own paper: first person, and the author list on the paper decides which. Sole author, or a thesis or dissertation: "I". Co-authored paper: "we".
   - Keep one pronoun for the whole script. Do not switch between "I" and "we" from slide to slide.
 - The first sentence of a slide's notes links it to the slide before ("This design has two problems"), so the talk is one story and not a list of slides.
+- The cover's notes: the presenter's name and affiliation, then the title of the paper said exactly as it is written on the cover ("Today I'm going to present our paper, <title>."). Do not reword the title into a description of the work, do not explain its terms there and do not introduce the co-authors or the supervisor: the cover shows them, and the next slides do the explaining. This is the one slide whose words the notes repeat.
 - Start each slide's notes with the time by which the presenter should reach it, for example `[≤ 7:45]`. It is the one non-spoken token allowed. Take the value from `check_notes.py`, do not estimate it.
 - Pace: 125 words per minute (150 for a native speaker), 260 characters per minute for Chinese, Japanese or Korean, 3 seconds per slide change. Leave one minute of buffer.
 - Sentence length: the check warns above 28 words, or above 60 characters in Chinese, Japanese and Korean, where it counts characters and splits at 。！？ (`--max-words`, `--max-chars`).
